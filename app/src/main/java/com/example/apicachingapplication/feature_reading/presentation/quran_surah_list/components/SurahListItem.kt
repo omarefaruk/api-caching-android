@@ -4,6 +4,7 @@ import android.R.attr.contentDescription
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -46,8 +47,8 @@ fun SurahListItem(
         modifier = Modifier
             .fillMaxWidth()
             .padding(
-                start = 60.dp,
-                end = 60.dp
+                start = 65.dp,
+                end = 65.dp
         ),
         border = BorderStroke(
             width = 1.dp,
@@ -117,18 +118,5 @@ fun SurahListItem(
     }
 
 
-/*
-@Preview(showBackground = true)
-@Composable
-fun SurahListItemPreview() {
-    Column {
-        SurahListItem(
-            surah = Surah(surahName = "Al-Fatiha", totalAyah = 7, surahNumber = 1),
-            onItemClick = {}
-        )
-        SurahListItem(
-            surah = Surah(surahName = "Al-Baqarah", totalAyah = 286, surahNumber = 2),
-            onItemClick = {}
-        )
-    }
-}*/
+
+
