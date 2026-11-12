@@ -19,6 +19,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -33,6 +35,12 @@ import com.example.apicachingapplication.core.TextSizeOption
 import com.example.apicachingapplication.feature_reading.presentation.Screen
 import com.example.apicachingapplication.feature_reading.presentation.quran_surah_list.components.SurahListItem
 
+
+
+
+enum class ListLayout { PHONE, TABLET_PORTRAIT, TABLET_LANDSCAPE }
+
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun SurahListScreen(
     navController: NavController,
@@ -41,6 +49,8 @@ fun SurahListScreen(
     registerAction: (() -> Unit) -> Unit,
     onCacheStatusChanged: (Boolean) -> Unit
 ) {
+
+    val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
 
     LaunchedEffect(Unit) {
         viewModel.getSurahs()
