@@ -67,7 +67,7 @@ fun SurahListScreen(
         modifier = Modifier.fillMaxSize()) {
         LazyColumn (
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = 25.dp)
+            contentPadding = PaddingValues()
         )
         {
             items(state.surahs) { surah ->
@@ -88,7 +88,7 @@ fun SurahListScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
+                    .padding()
                     .align(Alignment.Center)
             )
         }

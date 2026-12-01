@@ -7,6 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -76,6 +77,7 @@ import com.example.apicachingapplication.feature_reading.presentation.MenuItem
 import kotlinx.coroutines.launch
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.ui.platform.LocalUriHandler
+import com.example.apicachingapplication.core.ui.rememberPatternBrush
 import com.example.apicachingapplication.feature_reading.presentation.DrawerBody
 import com.example.apicachingapplication.feature_reading.presentation.DrawerBrown
 import com.example.apicachingapplication.feature_reading.presentation.DrawerHeader
@@ -101,15 +103,14 @@ class MainActivity : ComponentActivity() {
                 val uriHandler = LocalUriHandler.current
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
+                val patternBrush = rememberPatternBrush()
 
-                Box{
-                    Image(
-                        painter = painterResource(R.drawable.app_background),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color(0xFFF5EBDD))
+                )
+                {
                     ModalNavigationDrawer (
                         drawerState = drawerState,
                         drawerContent = {
@@ -159,7 +160,6 @@ class MainActivity : ComponentActivity() {
                                 )
                             }
                         },
-
                         content = {
                             Scaffold(
                                 modifier = Modifier
@@ -167,7 +167,8 @@ class MainActivity : ComponentActivity() {
                                 containerColor = Color.Transparent,
                                 topBar = {
                                     CenterAlignedTopAppBar(
-                                        modifier = Modifier.padding(bottom = 20.dp),
+                                        modifier = Modifier.
+                                        background(patternBrush),
                                         navigationIcon = {
                                             IconButton(
                                                 onClick = { },
@@ -220,13 +221,7 @@ class MainActivity : ComponentActivity() {
                                         containerColor = Color.Transparent,
                                         contentColor = Color(0xFFF5EBDD),
                                         modifier = Modifier
-                                            .border(
-                                                BorderStroke(
-                                                    width = 1.dp,
-                                                    color = Color(0xFFF5EBDD),
-                                                ),
-                                                shape = RoundedCornerShape(12.dp)
-                                            )
+                                            .background(patternBrush)
                                     ) {
 
                                         Box(
@@ -403,7 +398,7 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
 
-                            ) { paddingValues ->
+                            ) {paddingValues  ->
                                 NavHost(
                                     modifier = Modifier.padding(paddingValues),
                                     navController = navController,
