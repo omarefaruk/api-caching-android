@@ -27,6 +27,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.example.apicachingapplication.core.TextSizeOption
+import com.example.apicachingapplication.core.ui.theme.DeepBrown
+import com.example.apicachingapplication.core.ui.theme.DeepGold
+import com.example.apicachingapplication.core.ui.theme.DividerSand
 import com.example.apicachingapplication.feature_reading.presentation.Screen
 import com.example.apicachingapplication.feature_reading.presentation.quran_surah_list.SurahListViewModel
 import com.example.apicachingapplication.feature_reading.presentation.quran_surah_list.components.SurahListItem
@@ -68,13 +71,13 @@ fun SurahDetailScreen(
                         Text(
                             text = "${surah.surahNo }" + ".",
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color(0xFFD4AF37),
+                            color = DeepGold,
                             )
                         Spacer(modifier = Modifier.width(15.dp))
                         Text(
                             text = "${surah.surahName}",
                             style = MaterialTheme.typography.titleLarge,
-                            color = Color(0xFFF5EBDD),
+                            color = DeepBrown,
                         )
                     }
 
@@ -96,7 +99,7 @@ fun SurahDetailScreen(
                         text = (index + 1).toString(),
                         style = MaterialTheme.typography.bodyLarge,
                         textAlign = TextAlign.Start,
-                        color = Color(0xFFD4AF37),
+                        color = DeepBrown,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -112,7 +115,7 @@ fun SurahDetailScreen(
                         ),
                         lineHeight = 48.sp,
                         textAlign = TextAlign.Center,
-                        color = Color(0xFFF5EBDD),
+                        color = DeepBrown,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -122,7 +125,7 @@ fun SurahDetailScreen(
                         text = surah.english[index],
                         fontSize = textSize.englishSp.sp,
                         textAlign = TextAlign.Center,
-                        color = Color(0xFFF5EBDD),
+                        color = DeepBrown,
                         modifier =
                             Modifier
                                 .fillMaxWidth()
@@ -135,7 +138,7 @@ fun SurahDetailScreen(
                             .padding(start = 30.dp, end = 30.dp)
                         ,
                         thickness = 1.dp,
-                        color = Color(0xFFD4AF37),
+                        color = DividerSand,
                     )
 
 
