@@ -82,7 +82,6 @@ fun SurahListItem(
                     .height(60.dp)
             )
         }
-
     HorizontalDivider(color = DividerSand)
 }
 
