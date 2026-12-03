@@ -58,8 +58,6 @@ fun SurahDetailScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
                     top = 20.dp,
-                    start = 65.dp,
-                    end = 65.dp
                 )
             ) {
                 item {
