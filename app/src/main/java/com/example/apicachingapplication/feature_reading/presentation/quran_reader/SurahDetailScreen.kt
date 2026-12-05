@@ -22,7 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -57,7 +59,8 @@ fun SurahDetailScreen(
             LazyColumn (
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(
-                    top = 20.dp,
+                    horizontal = 20.dp,
+                    vertical = 20.dp
                 )
             ) {
                 item {
@@ -109,10 +112,11 @@ fun SurahDetailScreen(
                     Text(
                         text = surah.arabic1[index],
                         style = MaterialTheme.typography.bodyLarge.copy(
-                            fontSize = textSize.arabicSp.sp
+                            fontSize = textSize.arabicSp.sp,
+                            textDirection = TextDirection.Rtl
                         ),
-                        lineHeight = 48.sp,
-                        textAlign = TextAlign.Center,
+                        lineHeight = 1.8.em,
+                        textAlign = TextAlign.Start,
                         color = DeepBrown,
                         modifier =
                             Modifier
@@ -122,7 +126,8 @@ fun SurahDetailScreen(
                     Text(
                         text = surah.english[index],
                         fontSize = textSize.englishSp.sp,
-                        textAlign = TextAlign.Center,
+                        textAlign = TextAlign.Start,
+                        lineHeight = 1.5.em,
                         color = DeepBrown,
                         modifier =
                             Modifier
