@@ -61,6 +61,9 @@ import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.mutableStateOf
@@ -76,8 +79,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import com.example.apicachingapplication.feature_reading.presentation.MenuItem
 import kotlinx.coroutines.launch
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.ui.platform.LocalUriHandler
 import com.example.apicachingapplication.core.ui.rememberPatternBrush
+import com.example.apicachingapplication.core.ui.theme.Cream
+import com.example.apicachingapplication.core.ui.theme.Gold
 import com.example.apicachingapplication.feature_reading.presentation.DrawerBody
 import com.example.apicachingapplication.feature_reading.presentation.DrawerBrown
 import com.example.apicachingapplication.feature_reading.presentation.DrawerHeader
@@ -209,7 +217,11 @@ class MainActivity : ComponentActivity() {
                                 bottomBar = {
                                     val backStackEntryState = navController.currentBackStackEntryAsState()
                                     val currentRoute = backStackEntryState.value?.destination?.route
-                                    BottomAppBar(
+
+                                    //Old bottom bar with the download complete button - replace that in the burger icon and a toaster completion
+                                    // we are adding the plus and minus buttons elsewhere
+
+                              /*      BottomAppBar(
                                         containerColor = Color.Transparent,
                                         contentColor = Color(0xFFF5EBDD),
                                         modifier = Modifier
@@ -235,8 +247,8 @@ class MainActivity : ComponentActivity() {
                                                             modifier = Modifier
                                                                 .size(48.dp),
                                                             colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
+                                                                //containerColor = Color(0xFFD4AF37),
+                                                                //contentColor = Color(0xFF5C4033)
                                                             )
                                                         ) {
                                                             Icon(
@@ -387,7 +399,95 @@ class MainActivity : ComponentActivity() {
                                                 else -> {}
                                             }
                                         }
+                                    }*/
+
+                                    // New bottom bar code
+
+                                    NavigationBar(
+                                        containerColor = Color.Transparent,
+                                        modifier = Modifier.background(patternBrush)
+                                    ) {
+                                        NavigationBarItem(
+                                            selected = if (currentRoute == Screen.SurahListScreen.route) true else false,
+                                            onClick = { cacheAllAction() },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = if (currentRoute == Screen.SurahListScreen.route)
+                                                        Icons.Filled.Home else Icons.Outlined.Home,
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = { Text("Home") },
+                                            colors = NavigationBarItemDefaults.colors(
+                                                selectedIconColor = Gold,
+                                                selectedTextColor = Gold,
+                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                indicatorColor = Color.Transparent
+                                            )
+                                        )
+
+                                        NavigationBarItem(
+                                            selected = false,
+                                            onClick = { cacheAllAction() },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = { Text("Library") },
+                                            colors = NavigationBarItemDefaults.colors(
+                                                selectedIconColor = Gold,
+                                                selectedTextColor = Gold,
+                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                indicatorColor = Color.Transparent
+                                            )
+                                        )
+
+                                        NavigationBarItem(
+                                            selected = false,
+                                            onClick = { cacheAllAction() },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = { Text("Stats") },
+                                            colors = NavigationBarItemDefaults.colors(
+                                                selectedIconColor = Gold,
+                                                selectedTextColor = Gold,
+                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                indicatorColor = Color.Transparent
+                                            )
+                                        )
+
+                                        NavigationBarItem(
+                                            selected = false,
+                                            onClick = { cacheAllAction() },
+                                            icon = {
+                                                Icon(
+                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
+                                                    contentDescription = null
+                                                )
+                                            },
+                                            label = { Text("Settings") },
+                                            colors = NavigationBarItemDefaults.colors(
+                                                selectedIconColor = Gold,
+                                                selectedTextColor = Gold,
+                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                indicatorColor = Color.Transparent
+                                            )
+                                        )
+
+                                        // your − and + items go here
                                     }
+
+
                                 }
 
                             ) {paddingValues  ->
