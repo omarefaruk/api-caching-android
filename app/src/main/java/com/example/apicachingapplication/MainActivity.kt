@@ -401,7 +401,7 @@ class MainActivity : ComponentActivity() {
                                         }
                                     }*/
 
-                                    // New bottom bar code
+                                    // New bottom bar code, copy and paste the if else code from above for the different nav bars without A.I tomorrow.
 
                                     NavigationBar(
                                         containerColor = Color.Transparent,
