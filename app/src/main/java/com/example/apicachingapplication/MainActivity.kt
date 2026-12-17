@@ -112,7 +112,6 @@ class MainActivity : ComponentActivity() {
                 val drawerState = rememberDrawerState(DrawerValue.Closed)
                 val scope = rememberCoroutineScope()
                 val patternBrush = rememberPatternBrush()
-
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -169,7 +168,7 @@ class MainActivity : ComponentActivity() {
                             }
                         },
                         content = {
-                            Scaffold(
+                            Scaffold (
                                 modifier = Modifier
                                     .fillMaxSize(),
                                 containerColor = Color.Transparent,
@@ -218,279 +217,78 @@ class MainActivity : ComponentActivity() {
                                     val backStackEntryState = navController.currentBackStackEntryAsState()
                                     val currentRoute = backStackEntryState.value?.destination?.route
 
-                                    //Old bottom bar with the download complete button - replace that in the burger icon and a toaster completion
-                                    // we are adding the plus and minus buttons elsewhere
-
-                              /*      BottomAppBar(
-                                        containerColor = Color.Transparent,
-                                        contentColor = Color(0xFFF5EBDD),
-                                        modifier = Modifier
-                                            .background(patternBrush)
-                                    ) {
-
-                                        Box(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-
-                                            //getting current screen from the backstack in order to dynamically change bottom bar download button
-
-                                            when (currentRoute) {
-                                                Screen.SurahListScreen.route -> {
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                    ) {
-                                                        FilledIconButton(
-                                                            onClick = { cacheAllAction() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                //containerColor = Color(0xFFD4AF37),
-                                                                //contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = if (isAllSurahsCached) Icons.Default.CheckCircle else Icons.Default.Download,
-                                                                contentDescription = "Cache all surahs"
-                                                            )
-                                                        }
-
-                                                        //size buttons below
-
-                                                        FilledIconButton(
-                                                            onClick = { textSizeViewModel.decreaseTextSize() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Remove,
-                                                                contentDescription = "Decrease Text Size"
-                                                            )
-                                                        }
-
-                                                        FilledIconButton(
-                                                            onClick = { textSizeViewModel.increaseTextSize() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Add ,
-                                                                contentDescription = "Increase Text Size"
-                                                            )
-                                                        }
-
-                                                    }
-
-                                                }
-
-                                                // Buttons for Detail screen
-
-                                                Screen.SurahDetailScreen.route + "/{surahId}" -> {
-
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                    ) {
-
-                                                        FilledIconButton(
-                                                            onClick = {
-                                                                navController.popBackStack(Screen.SurahListScreen.route, inclusive = false)
-                                                            },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Home ,
-                                                                contentDescription = "Go back to home screen"
-                                                            )
-                                                        }
-
-                                                        FilledIconButton(
-                                                            onClick = { cacheAction() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = if (isCurrentSurahCached) Icons.Default.CheckCircle else Icons.Default.Download,
-                                                                contentDescription = "Cache Current Surahs"
-                                                            )
-                                                        }
-
-                                                        FilledIconButton(
-                                                            onClick = { textSizeViewModel.decreaseTextSize() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Remove,
-                                                                contentDescription = "Decrease Text Size"
-                                                            )
-                                                        }
-
-                                                        FilledIconButton(
-                                                            onClick = { textSizeViewModel.increaseTextSize() },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Add ,
-                                                                contentDescription = "Increase Text Size"
-                                                            )
-                                                        }
-                                                    }
-                                                }
-                                                Screen.ContributorScreen.route + "/{contributorRole}" -> {
-                                                    Row(
-                                                        modifier = Modifier.fillMaxWidth(),
-                                                        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                    ) {
-                                                        FilledIconButton(
-                                                            onClick = {
-                                                                navController.popBackStack(Screen.SurahListScreen.route, inclusive = false)
-                                                            },
-                                                            modifier = Modifier
-                                                                .size(48.dp),
-
-                                                            colors = IconButtonDefaults.filledIconButtonColors(
-                                                                containerColor = Color(0xFFD4AF37),
-                                                                contentColor = Color(0xFF5C4033)
-                                                            )
-                                                        ) {
-                                                            Icon(
-                                                                imageVector = Icons.Default.Home ,
-                                                                contentDescription = "Go back to home screen"
-                                                            )
-                                                        }
-
-                                                    }
-
-                                                }
-                                                else -> {}
-                                            }
-                                        }
-                                    }*/
-
-                                    // New bottom bar code, copy and paste the if else code from above for the different nav bars without A.I tomorrow.
+                                    // New bottom bar code, copy and paste  if else code from above for the different nav bars without A.I tomorrow.
 
                                     NavigationBar(
                                         containerColor = Color.Transparent,
                                         modifier = Modifier.background(patternBrush)
                                     ) {
-                                        NavigationBarItem(
-                                            selected = if (currentRoute == Screen.SurahListScreen.route) true else false,
-                                            onClick = { cacheAllAction() },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = if (currentRoute == Screen.SurahListScreen.route)
-                                                        Icons.Filled.Home else Icons.Outlined.Home,
-                                                    contentDescription = null
-                                                )
-                                            },
-                                            label = { Text("Home") },
-                                            colors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = Gold,
-                                                selectedTextColor = Gold,
-                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
-                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
-                                                indicatorColor = Color.Transparent
-                                            )
-                                        )
 
-                                        NavigationBarItem(
-                                            selected = false,
-                                            onClick = { cacheAllAction() },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
-                                                    contentDescription = null
+                                        when (currentRoute) {
+                                            Screen.SurahListScreen.route -> {
+                                                NavigationBarItem(
+                                                    selected = if (currentRoute == Screen.SurahListScreen.route) true else false,
+                                                    onClick = {
+                                                        navController.popBackStack(Screen.SurahListScreen.route, inclusive = false)
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (currentRoute == Screen.SurahListScreen.route)
+                                                                Icons.Filled.Home else Icons.Outlined.Home,
+                                                            contentDescription = null
+                                                        )
+                                                    },
+                                                    label = { Text("Home") },
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = Gold,
+                                                        selectedTextColor = Gold,
+                                                        unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                        unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                        indicatorColor = Color.Transparent
+                                                    )
                                                 )
-                                            },
-                                            label = { Text("Library") },
-                                            colors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = Gold,
-                                                selectedTextColor = Gold,
-                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
-                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
-                                                indicatorColor = Color.Transparent
-                                            )
-                                        )
 
-                                        NavigationBarItem(
-                                            selected = false,
-                                            onClick = { cacheAllAction() },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
-                                                    contentDescription = null
+                                            }
+
+                                            Screen.SurahDetailScreen.route + "/{surahId}" -> {
+                                                NavigationBarItem(
+                                                    selected = if (currentRoute == Screen.SurahListScreen.route) true else false,
+                                                    onClick = {
+                                                        navController.popBackStack(Screen.SurahListScreen.route, inclusive = false)
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (currentRoute == Screen.SurahListScreen.route)
+                                                                Icons.Filled.Home else Icons.Outlined.Home,
+                                                            contentDescription = null
+                                                        )
+                                                    },
+                                                    label = { Text("Home") },
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = Gold,
+                                                        selectedTextColor = Gold,
+                                                        unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                        unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                        indicatorColor = Color.Transparent
+                                                    )
                                                 )
-                                            },
-                                            label = { Text("Stats") },
-                                            colors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = Gold,
-                                                selectedTextColor = Gold,
-                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
-                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
-                                                indicatorColor = Color.Transparent
-                                            )
-                                        )
 
-                                        NavigationBarItem(
-                                            selected = false,
-                                            onClick = { cacheAllAction() },
-                                            icon = {
-                                                Icon(
-                                                    imageVector = if (isAllSurahsCached) Icons.Outlined.CheckCircle else Icons.Outlined.Download,
-                                                    contentDescription = null
-                                                )
-                                            },
-                                            label = { Text("Settings") },
-                                            colors = NavigationBarItemDefaults.colors(
-                                                selectedIconColor = Gold,
-                                                selectedTextColor = Gold,
-                                                unselectedIconColor = Cream.copy(alpha = 0.7f),
-                                                unselectedTextColor = Cream.copy(alpha = 0.7f),
-                                                indicatorColor = Color.Transparent
-                                            )
-                                        )
+                                            }
 
-                                        // your − and + items go here
+
+                                            Screen.SurahListScreen.route + "/{contributorRole}" -> {
+
+                                            }
+
+                                            else -> {}
+
+                                        }
+
                                     }
-
 
                                 }
 
-                            ) {paddingValues  ->
+                            )  { paddingValues  ->
                                 NavHost(
                                     modifier = Modifier.padding(paddingValues),
                                     navController = navController,
