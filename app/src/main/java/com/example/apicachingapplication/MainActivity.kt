@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoGraph
 import androidx.compose.material.icons.filled.Brush
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Code
@@ -56,14 +57,19 @@ import com.example.apicachingapplication.feature_reading.presentation.quran_sura
 import dagger.hilt.android.AndroidEntryPoint
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.LightbulbCircle
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.PrivacyTip
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Translate
+import androidx.compose.material.icons.outlined.AutoGraph
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LibraryAdd
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.mutableStateOf
@@ -227,7 +233,7 @@ class MainActivity : ComponentActivity() {
                                         when (currentRoute) {
                                             Screen.SurahListScreen.route -> {
                                                 NavigationBarItem(
-                                                    selected = if (currentRoute == Screen.SurahListScreen.route) true else false,
+                                                    selected = currentRoute == Screen.SurahListScreen.route,
                                                     onClick = {
                                                         navController.popBackStack(Screen.SurahListScreen.route, inclusive = false)
                                                     },
@@ -239,6 +245,72 @@ class MainActivity : ComponentActivity() {
                                                         )
                                                     },
                                                     label = { Text("Home") },
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = Gold,
+                                                        selectedTextColor = Gold,
+                                                        unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                        unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                        indicatorColor = Color.Transparent
+                                                    )
+                                                )
+
+                                                NavigationBarItem(
+                                                    selected = currentRoute == Screen.LibraryScreen.route,
+                                                    onClick = {
+                                                        navController.popBackStack(Screen.LibraryScreen.route, inclusive = false)
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (currentRoute == Screen.LibraryScreen.route)
+                                                                Icons.Filled.LibraryAdd else Icons.Outlined.LibraryAdd,
+                                                            contentDescription = null
+                                                        )
+                                                    },
+                                                    label = { Text("Library") },
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = Gold,
+                                                        selectedTextColor = Gold,
+                                                        unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                        unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                        indicatorColor = Color.Transparent
+                                                    )
+                                                )
+
+                                                NavigationBarItem(
+                                                    selected = currentRoute == Screen.StatsScreen.route,
+                                                    onClick = {
+                                                        navController.popBackStack(Screen.StatsScreen.route, inclusive = false)
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (currentRoute == Screen.StatsScreen.route)
+                                                                Icons.Filled.AutoGraph else Icons.Outlined.AutoGraph,
+                                                            contentDescription = null
+                                                        )
+                                                    },
+                                                    label = { Text("Stats") },
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        selectedIconColor = Gold,
+                                                        selectedTextColor = Gold,
+                                                        unselectedIconColor = Cream.copy(alpha = 0.7f),
+                                                        unselectedTextColor = Cream.copy(alpha = 0.7f),
+                                                        indicatorColor = Color.Transparent
+                                                    )
+                                                )
+
+                                                NavigationBarItem(
+                                                    selected = currentRoute == Screen.SettingsScreen.route,
+                                                    onClick = {
+                                                        navController.popBackStack(Screen.SettingsScreen.route, inclusive = false)
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            imageVector = if (currentRoute == Screen.SettingsScreen.route)
+                                                                Icons.Filled.Settings else Icons.Outlined.Settings,
+                                                            contentDescription = null
+                                                        )
+                                                    },
+                                                    label = { Text("Setting") },
                                                     colors = NavigationBarItemDefaults.colors(
                                                         selectedIconColor = Gold,
                                                         selectedTextColor = Gold,
@@ -279,11 +351,8 @@ class MainActivity : ComponentActivity() {
                                             Screen.SurahListScreen.route + "/{contributorRole}" -> {
 
                                             }
-
                                             else -> {}
-
                                         }
-
                                     }
 
                                 }
